@@ -63,7 +63,12 @@ function DoctorDashboard() {
         transition={{ delay: 0.2 }}
         onSubmit={handleSubmit}
       >
-        <div className="form-group">
+        <motion.div 
+          className="form-group"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+        >
           <label>Patient ID</label>
           <input
             type="text"
@@ -71,39 +76,57 @@ function DoctorDashboard() {
             onChange={(e) => setPrescription({...prescription, patientId: e.target.value})}
             required
           />
-        </div>
+        </motion.div>
 
-        <div className="form-group">
+        <motion.div 
+          className="form-group"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.4 }}
+        >
           <label>Diagnosis</label>
           <textarea
             value={prescription.diagnosis}
             onChange={(e) => setPrescription({...prescription, diagnosis: e.target.value})}
             required
           />
-        </div>
+        </motion.div>
 
-        <div className="form-group">
+        <motion.div 
+          className="form-group"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.5 }}
+        >
           <label>Medicines</label>
           <textarea
             value={prescription.medicines}
             onChange={(e) => setPrescription({...prescription, medicines: e.target.value})}
             required
           />
-        </div>
+        </motion.div>
 
-        <div className="form-group">
+        <motion.div 
+          className="form-group"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.6 }}
+        >
           <label>Additional Notes</label>
           <textarea
             value={prescription.notes}
             onChange={(e) => setPrescription({...prescription, notes: e.target.value})}
           />
-        </div>
+        </motion.div>
 
         <motion.button 
           type="submit" 
           className="btn"
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ translateY: -2 }}
           whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7 }}
         >
           Submit Prescription
         </motion.button>

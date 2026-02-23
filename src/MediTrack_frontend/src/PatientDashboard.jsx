@@ -32,14 +32,20 @@ function PatientDashboard() {
         Patient Dashboard
       </motion.h1>
 
-      <div className="prescriptions-list">
+      <motion.div
+        className="prescriptions-list"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+      >
         {prescriptions.map((prescription, index) => (
           <motion.div 
             key={prescription.id}
             className="prescription-card"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.2 }}
+            transition={{ delay: index * 0.1 }}
+            whileHover={{ y: -4 }}
           >
             <div className="prescription-header">
               <h3>{prescription.diagnosis}</h3>
@@ -55,7 +61,7 @@ function PatientDashboard() {
             </div>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }

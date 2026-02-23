@@ -1,58 +1,121 @@
 .patient-dashboard {
-    padding: 2rem 0;
-  }
-  
-  .patient-dashboard h1 {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-  
-  .prescriptions-list {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  
-  .prescription-card {
-    background: white;
-    border-radius: 15px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  .prescription-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--secondary-color);
-  }
-  
-  .prescription-header h3 {
-    color: var(--accent-color);
-    margin: 0;
-  }
-  
-  .date {
-    color: #666;
-  }
-  
-  .prescription-details p {
-    margin-bottom: 0.5rem;
-  }
-  
-  .prescription-details pre {
-    background: var(--primary-color);
-    padding: 1rem;
-    border-radius: 5px;
-    white-space: pre-wrap;
-    margin: 0.5rem 0;
-  }
-  
+  padding: var(--spacing-2xl) 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+
   @media (max-width: 768px) {
-    .prescription-card {
-      padding: 1rem;
-    }
+    padding: var(--spacing-xl) 0;
   }
+}
+
+.patient-dashboard h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media (max-width: 768px) {
+    font-size: 1.875rem;
+    margin-bottom: var(--spacing-xl);
+  }
+}
+
+.prescriptions-list {
+  display: grid;
+  gap: var(--spacing-lg);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+.prescription-card {
+  background: white;
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-light);
+    transform: translateY(-4px);
+  }
+}
+
+.prescription-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.prescription-header h3 {
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 1.25rem;
+  flex: 1;
+}
+
+.date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: var(--background-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+}
+
+.prescription-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.prescription-details p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.prescription-details p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prescription-details pre {
+  background: var(--background-secondary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  white-space: pre-wrap;
+  margin: 0;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--accent-color);
+  font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 768px) {
+  .prescription-card {
+    padding: var(--spacing-md);
+  }
+
+  .prescription-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+}

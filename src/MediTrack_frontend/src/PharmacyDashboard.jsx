@@ -40,16 +40,22 @@ const PharmacyDashboard = () => {
 
   return (
     <div className="pharmacy-dashboard container">
-      <h1>Pharmacy Dashboard</h1>
+      <motion.h1
+        className="neon-text"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        Pharmacy Dashboard
+      </motion.h1>
+      
       <motion.div 
         className="search-section"
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
       >
-      <form onSubmit={getPrescriptionfun}>
-        {/* <label htmlFor="principal">Enter Principal ID:</label> */}
-        <input
+        <form onSubmit={getPrescriptionfun}>
+          <input
             type="text"
             placeholder="Enter Patient ID"
             value={principall}
@@ -59,23 +65,29 @@ const PharmacyDashboard = () => {
           <motion.button 
             type="submit"
             className="btn"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ translateY: -2 }}
             whileTap={{ scale: 0.95 }}
           >
             Search Prescription
           </motion.button>
-      </form>
+        </form>
       </motion.div>
 
-      <div className="prescriptions-list">
+      <motion.div 
+        className="prescriptions-list"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+      >
         {prescription && prescription.length > 0 ? (
           prescription.map((item, index) => (
             <motion.div
               className="prescription-details"
               key={index}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 + index * 0.1 }}
+              whileHover={{ y: -4 }}
             >
               <div className="prescription-card">
                 <h2>Prescription Details</h2>
@@ -99,7 +111,8 @@ const PharmacyDashboard = () => {
                         key={idx}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.6 + idx * 0.1 }}
+                        transition={{ delay: 0.6 + idx * 0.05 }}
+                        whileHover={{ x: 4 }}
                       >
                         {medicine}
                       </motion.li>
@@ -110,9 +123,15 @@ const PharmacyDashboard = () => {
             </motion.div>
           ))
         ) : (
-          <p>No prescriptions available.</p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            style={{ textAlign: 'center', color: 'var(--text-secondary)' }}
+          >
+            No prescriptions available.
+          </motion.p>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };
