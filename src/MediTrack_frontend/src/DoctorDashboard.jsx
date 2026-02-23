@@ -26,6 +26,7 @@ function DoctorDashboard() {
         var PrescriptionDetails = {
           doctor_id:Principal.fromText(principall),
           patient_id:Principal.fromText(prescription.patientId),
+          pharmacist_id:Principal.fromText("2vxsx-fae"),
           diagnosis:prescription.diagnosis,
           medicines:prescription.medicines,
           additional_notes:prescription.notes,

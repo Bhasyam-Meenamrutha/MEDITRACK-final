@@ -2,7 +2,7 @@ import HashMap "mo:base/HashMap";
 import Principal "mo:base/Principal";
 import Array "mo:base/Array";
 
-actor {
+persistent actor {
  
   public type UserRole = {
     user_Prin:Principal;
@@ -19,7 +19,7 @@ actor {
     prin:Principal;
   };
   
-  var user_role:[UserRole] = [];
+  transient var user_role:[UserRole] = [];
   public func GetUserRole(det:UserRole): async Text{
     user_role:=Array.append<UserRole>(user_role , [det]);
     return "OK";
@@ -43,7 +43,7 @@ actor {
   };
 
 
-  var doc_reg:[DoctorRegistration] = [];
+  transient var doc_reg:[DoctorRegistration] = [];
 
   public func SetDoctor(doc_det:DoctorRegistration):async Text {
     doc_reg:= Array.append<DoctorRegistration>(doc_reg , [doc_det]);
@@ -80,7 +80,7 @@ actor {
     prin:Principal;
   };
 
-  var patient_reg:[PatientRegistration] = [];
+  transient var patient_reg:[PatientRegistration] = [];
 
   public func Patient_Registration_function(det:PatientRegistration):async Text{
     patient_reg:= Array.append<PatientRegistration>(patient_reg , [det]);
@@ -104,7 +104,7 @@ actor {
     prin:Principal;
   };
 
-  var pharm_reg:[PharmacistRegistration] = [];
+  transient var pharm_reg:[PharmacistRegistration] = [];
   public func getPharmacistRegistartion(det:PharmacistRegistration): async Text {
     pharm_reg:= Array.append<PharmacistRegistration>(pharm_reg , [det]);
     return "OK";
@@ -122,6 +122,7 @@ actor {
   public type PrescriptionDetails = {
     doctor_id:Principal;
     patient_id:Principal;
+    pharmacist_id:Principal;
     diagnosis:Text;
     medicines:Text;
     additional_notes:Text;
@@ -129,15 +130,15 @@ actor {
     doc_nm:Text;
   };
 
-  var prescriptions:[PrescriptionDetails] = [];
+  transient var prescriptions:[PrescriptionDetails] = [];
 
   public func Prescription(pres:PrescriptionDetails): async Text {
     prescriptions:= Array.append<PrescriptionDetails>(prescriptions , [pres]);
     return"OK";
   };
 
-  public shared query func getPresecriptions(patient_id:Principal) : async [PrescriptionDetails]{
-    return Array.filter<PrescriptionDetails>(prescriptions , func x = x.patient_id == patient_id);
+  public shared query func getPresecriptions(principal:Principal) : async [PrescriptionDetails]{
+    return Array.filter<PrescriptionDetails>(prescriptions , func x = x.patient_id == principal or x.doctor_id == principal or x.pharmacist_id == principal);
   };
   public shared query func getdate(patient_id:Principal) : async Text{
     var answer =  Array.find<PrescriptionDetails>(prescriptions , func x = x.patient_id == patient_id);

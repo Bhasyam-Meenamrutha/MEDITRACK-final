@@ -7,6 +7,7 @@ import PharmacyDashboard from './PharmacyDashboard';
 import DoctorRegistration from './DoctorRegistration';
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
+import Profile from './Profile';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/register/doctor" element={<DoctorRegistration />} />
           <Route path="/register/patient" element={<PatientRegistration />} />
           <Route path="/register/pharmacist" element={<PharmacistRegistration />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
       </div>
     </Router>

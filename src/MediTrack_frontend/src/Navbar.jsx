@@ -130,6 +130,14 @@ function Navbar() {
     }
   }
 
+   function ProfilePage(){
+    if(!principal){
+      alert("connect to internet identity")
+    }else{
+      navigate('/profile')
+    }
+  }
+
   return (
     <motion.nav
     className="navbar"
@@ -167,7 +175,7 @@ function Navbar() {
           </button>
         </motion.li>
         <motion.li whileHover={{ scale: 1.1 }}>
-          <p>Profile</p>
+           <p onClick={ProfilePage}>Profile</p>
         </motion.li>
       </ul>
     </div>
